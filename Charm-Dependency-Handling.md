@@ -51,4 +51,8 @@ We will add an enum class `CharmState` (name?) that has these values:
 
 The Placement UI will continue to use the renamed function and will just add a new list (or just a marker) to show that some charms are `Conflicted`.
 
+## Determining what charm are candidates for defining conflicts/resolves
+
+We don't want to have to worry about duplicate conflics/depends showing up in multiple charms. Need a way to organize that process.. maybe with a set of "core" charms that provide the groundwork for deploying other charms, for example, "heat".. 
+
 ### relation watcher changes
