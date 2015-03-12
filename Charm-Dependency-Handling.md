@@ -55,4 +55,9 @@ The Placement UI will continue to use the renamed function and will just add a n
 
 We don't want to have to worry about duplicate conflics/depends showing up in multiple charms. Need a way to organize that process.. maybe with a set of "core" charms that provide the groundwork for deploying other charms, for example, "heat".. 
 
-### relation watcher changes
+
+### relation specification changes
+
+Currently when the `core.Controller` class deploys a charm, it just enqueues all the relations specified in the charm's `related` array. This needs to be a little smarter, since some relations may be with charms that are not selected to be deployed. 
+
+There are a couple of points along the way where we could filter out relations depending on what's selected. Some more thought is necessary to figure out what the best approach is. We should avoid a situation where we just try all the possible relations and ignore errors. That is too likely to end up ignoring legitimate errors.
