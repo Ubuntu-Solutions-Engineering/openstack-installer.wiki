@@ -13,3 +13,42 @@ This is currently enforced in two separate functions in `PlacementController`: `
 Both of those functions have complicated logic and are difficult to modify, and `service_is_required()` duplicates some of the functionality of `filter_storage_backends()`, leading to confusion when adding charms.
 
 Ideally we could have a solution where we declare dependencies and conflicts, and a generic function that computes 'requiredness' that can be used in both the GUI and the defaults-generation functions. This also needs to deal with the new 'contrib' charms, because we'd like to mark them as such in the UI, while still handling their deps/conflicts.
+
+## Proposed new scheme
+
+NOTE: this is a work in progress
+
+### Charm class changes
+
+Each charm class will include two attributes that declare their dependencies and their conflicts:
+```
+class CharmBase:
+    depends, conflicts = [], []
+    contrib = False
+    core = False # core is services that are always deployed, e.g. Keystone. 
+    # core is false by default, and storage and contrib charms should not change it.
+
+class CharmCephRadosGW(CharmBase):
+    conflicts = ['swift']
+
+class CharmCephOSD(CharmBase):
+    depends = ['ceph']
+
+class MyContribCharm(CharmBase):
+    contrib = True
+```
+
+### Placement controller / UI changes
+
+We will add an enum class `CharmState` (name?) that has these values:
+* `Required` : should be added to defaults, must be placed in UI for deploy.
+* `Optional` : not added to defaults, not required for deploy, can be added.
+* `Conflicted`: not added to defaults, not required for deploy, cannot be added until conflicting charm is removed. (Or we could let user add this with implied removal of conflicting charm)
+
+`filter_storage_backends()` will be removed, and `service_is_required()` will be the way to find what charms should be used/displayed. It'll be renamed to `get_charm_state()` and return a `CharmState`.
+
+`gen_defaults()` and `gen_single()` will loop through the whole list of charms and use `get_charm_state()` to determine whether or not to use a charm for the defaults - only `Required` charms are used.
+
+The Placement UI will continue to use the renamed function and will just add a new list (or just a marker) to show that some charms are `Conflicted`.
+
+### relation watcher changes
