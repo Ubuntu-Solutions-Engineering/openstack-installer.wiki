@@ -1,4 +1,4 @@
-# Charm Dependency System Rewrite Notes
+# Charm Dependency System Rewrite Notes (Installer Development Notes)
 
 ## What's the Problem?
 
