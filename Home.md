@@ -1,5 +1,6 @@
-Welcome to the openstack-installer wiki!
+# Welcome to the openstack-installer wiki!
 
-This wiki is mostly for development notes at the moment.
+## User info
 
-[[Charm dependency ideas|charm-deps]]
+## Developer info
+* [[Charm dependency ideas|Charm Dependency Handling]]
