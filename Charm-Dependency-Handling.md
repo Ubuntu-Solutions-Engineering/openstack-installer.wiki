@@ -45,8 +45,20 @@ We will add an enum class `CharmState` (name?) that has these values:
 * `Optional` : not added to defaults, not required for deploy, can be added.
 * `Conflicted`: not added to defaults, not required for deploy, cannot be added until conflicting charm is removed. (Or we could let user add this with implied removal of conflicting charm)
 
+#### about `get_charm_state()` -- renamed from `service_is_required()`
+
 `filter_storage_backends()` will be removed, and `service_is_required()` will be the way to find what charms should be used/displayed. It'll be renamed to `get_charm_state()` and return a `CharmState`.
 
+The idea is to keep `get_charm_state` generic, so that someone adding a charm need only edit the charm and not look at `get_charm_state`.
+
+Here's a sketch of what `get_charm_state` might look like:
+
+```
+def get_charm_state(self, thecharm):
+    ...To be added in a minute or two, I can't edit in github's wiki
+```
+
+#### placement generation functions
 `gen_defaults()` and `gen_single()` will loop through the whole list of charms and use `get_charm_state()` to determine whether or not to use a charm for the defaults - only `Required` charms are used.
 
 The Placement UI will continue to use the renamed function and will just add a new list (or just a marker) to show that some charms are `Conflicted`.
