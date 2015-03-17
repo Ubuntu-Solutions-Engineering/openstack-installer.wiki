@@ -54,8 +54,61 @@ The idea is to keep `get_charm_state` generic, so that someone adding a charm ne
 Here's a sketch of what `get_charm_state` might look like:
 
 ```
-def get_charm_state(self, thecharm):
-    ...To be added in a minute or two, I can't edit in github's wiki
+
+def get_charm_state(self, the_charm):
+    """Returns tuple (state, conflicting, depending).
+
+    state is current state of charm given placed charms and deps info.
+
+    conflicting and depending are lists of conflicting charm classes.
+
+    If state could be either conflict or required, conflict is returned.
+
+    """
+    state = CharmState.OPTIONAL
+    conflicting = []
+    depending = []
+    
+    def conflicting(other_charm):
+        return (the_charm in other_charm.conflicts or
+                other_charm in the_charm.conflicts)
+
+    def depends(a_charm, b_charm):
+        "returns true if a_charm depends on b_charm"
+        return b_charm in a_charm.depends
+
+    for placed_charm in self.placed_charm_classes():
+        if conflicting(placed_charm):
+            state = CharmState.CONFLICT
+            conflicting.append(placed_charm)
+            
+        if depends(placed_charm, the_charm):
+            if state != CharmState.CONFLICT:
+                state = CharmState.REQUIRED
+            depending.append(placed_charm)
+        
+        if depends(the_charm, placed_charm):
+            # do nothing in this case
+            pass
+
+    # handle keystone, nova-compute et al:
+    if the_charm.is_core:
+        state = CharmState.REQUIRED
+
+    n_required = the_charm.required_num_units()
+    # sanity check:
+    if n_required > 1 and not the_charm.allow_multi_units:
+        log.error("Inconsistent charm definition for {}:"
+                  " - requires {} units but does not allow "
+                  "multi units.".format(cc.charm_name, n_required))
+
+    n_units = self.machine_count_for_charm(the_charm)
+
+    if state == CharmState.REQUIRED and n_units >= n_required:
+        state = CharmState.OPTIONAL
+
+    return (state, conflicting, depending)
+        
 ```
 
 #### placement generation functions
