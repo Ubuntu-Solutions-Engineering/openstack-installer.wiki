@@ -63,4 +63,5 @@ nova-compute:
   migration-auth-type: ssh
   multi-host: 'no'
   openstack-origin: cloud:trusty-juno
+  config-flags: libvirt_live_migration_flag="VIR_MIGRATE_UNDEFINE_SOURCE,VIR_MIGRATE_PEER2PEER,VIR_MIGRATE_LIVE,VIR_MIGRATE_PERSIST_DEST"
 ```
