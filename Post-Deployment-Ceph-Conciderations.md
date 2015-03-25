@@ -26,6 +26,8 @@ done;
 ```
 
 
+GOAL:
+
 ```bash
 ubuntu@ceph1:~$ ceph -w
     cluster f649b7fa-1f21-11e4-8efd-685b358b0b5c
