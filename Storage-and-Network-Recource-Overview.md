@@ -2,7 +2,7 @@ I guess its hard to know what the significance of this is if you have nothing to
 
 I recently (2 hours ago) replaced all of my platters with ssd's, and am not separating my journals from osd's (journals now on osd drives (ssd's)). This server is not really purpose built (to much memory and cpu per disk ratio)to be a ceph-osd node, but it is used as one in my test lab ATM.....anyway I thought this was an interesting resource overview. 
 
-The test I ran was "dd if=/dev/zero of=~/deletethisfile bs=1G count=10 conv=fdatasync" on 10 instances simultaneously to generate some heavy IO - each instance is getting 25 - 30 MB/s throughput when writing.
+The test I ran was "dd if=/dev/zero of=~/deletethisfile bs=1G count=20 conv=fdatasync" on 10 instances simultaneously to generate some heavy IO - each instance is getting 25 - 30 MB/s throughput when writing.
 ![screenshot 2015-03-24 18 41 07](https://cloud.githubusercontent.com/assets/5590546/6816896/b4283c64-d256-11e4-94ba-f139edf1f75e.png)
 
 
