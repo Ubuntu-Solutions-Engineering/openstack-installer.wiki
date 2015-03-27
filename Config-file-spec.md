@@ -1,4 +1,4 @@
-It looks like right now the config.yaml is used for both configuration and possibly state information. I'd like to move any option considered 'global' (useful to all install types) to a system config directory **/etc/openstack/openstack.conf**
+Right now the config.yaml is used for both configuration and possibly state information. I'd like to move any option considered 'global' (useful to all install types) to a system config directory **/etc/openstack/openstack.conf**
 
 A basic ini style config file:
 
