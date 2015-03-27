@@ -41,7 +41,7 @@ def check_ip_exists_1(network_address):
       return False
 ```
 
-###Pseudocode
+###Process Implementation Ideas
 
 
 * Parse (juju run "ip a" --all) to get interface -> ip mappings for each service node.
