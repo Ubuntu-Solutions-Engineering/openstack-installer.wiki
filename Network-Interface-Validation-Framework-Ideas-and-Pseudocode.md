@@ -51,3 +51,7 @@ def check_ip_exists_1(network_address):
   * Verify existence of service-node interfaces on specified networks for each service-node that houses a charm that specifies network configs - using ping check.
     -- This should run from something that can talk on all the nets. 
 * Add charms with verified service-node network interfaces to validated list.
+
+
+
+Is this sounding legitimate to anyone, or a little far fetched? (feedback)
