@@ -33,7 +33,6 @@ def check_ip_exists_1(network_address):
         bool: True or False
 
     """
-
     response = os.system("ping -c 1 " + network_address)
 
     if response == 0:
@@ -41,3 +40,13 @@ def check_ip_exists_1(network_address):
     else:
       return False
 ```
+
+###Pseudocode
+
+
+1. Parse (juju run "ip a" --all) to get interface -> ip mappings for each service node.
+
+2. Check that charms specifying network configs are on nodes that can communicate on the networks specified by the charm.
+  a. Extract list of charms which specify network configs and the networks themselves.
+  b. Verify existence of service-node interfaces on specified networks for each service-node that houses a charm that specifies network configs - using ping check.
+    - This should run from something that can talk on all the nets. 
