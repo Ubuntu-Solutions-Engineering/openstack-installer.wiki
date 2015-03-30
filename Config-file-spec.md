@@ -2,9 +2,10 @@ Right now the config.yaml is used for both configuration and possibly state info
 
 ```
 .cloud-install/
-                        - user.yaml
-                        - run.yaml
-                        - state.yaml
+   - config/
+      - user.yaml
+      - run.yaml
+      - state.yaml
 ```
 
 ## user.yaml
