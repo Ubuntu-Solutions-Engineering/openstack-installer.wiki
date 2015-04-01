@@ -3,12 +3,11 @@ Right now the config.yaml is used for both configuration and possibly state info
 ```
 .cloud-install/
    - config/
-      - user.yaml
-      - run.yaml
+      - config.yaml
       - state.yaml
 ```
 
-## user.yaml
+## config.yaml
 
 ```yaml
 
@@ -21,11 +20,6 @@ debug: yes
 
 # Apt mirror
 # apt_mirror: http://us.archive.ubuntu.com/ubuntu/
-```
-
-## run.yaml
-
-```yaml
 
 # OpenStack release
 openstack_release: juno
