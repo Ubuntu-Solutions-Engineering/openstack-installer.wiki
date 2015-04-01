@@ -72,4 +72,4 @@ In summary:
 
 2. Add --placement-file option to load in a pre-existing placement from a file, as is currently done by default. The code handling this option should warn the user if the passed-in file is `~/.cloud-install/placements.yaml` and --placement is also specified, because it will be overwritten with any changes that you make in the UI.
 
-3. Consider renaming --placement to avoid confusion.
+3. Consider renaming --placement to avoid confusion. A suggestion was to use `--edit-placement`
