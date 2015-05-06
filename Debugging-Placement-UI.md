@@ -15,4 +15,4 @@ save it somewhere outside of `~/.cloud-install/` -- `~/fake-maas-config.yaml` wi
 
 then run openstack-status like so:
 
-`FAKE_API_DATA=path_to_openstack-installer-sourcetree/test/fakemaas/lotsamachines openstack-status -c ~/fake-maas-config.yaml --placement`
+`FAKE_API_DATA=path_to_openstack-installer-sourcetree/test/fakemaas/lotsamachines openstack-status -c ~/fake-maas-config.yaml --edit-placement`
