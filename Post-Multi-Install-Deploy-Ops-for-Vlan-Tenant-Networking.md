@@ -84,8 +84,7 @@ neutron subnet-create vlan18 --name vlan18-subnet \
 
 #### Charmconf
 ```yaml
-# DHC KILO CHARMCONF
-# 5/5/2015
+# TENANT VLAN CHARMCONF
 
 openstack-dashboard:
   openstack-origin: cloud:trusty-kilo
