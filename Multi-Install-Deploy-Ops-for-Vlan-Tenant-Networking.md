@@ -177,6 +177,8 @@ neutron subnet-create vlan18 --name vlan18-subnet \
 #### Charmconf
 ```yaml
 # TENANT VLAN + DVR CHARMCONF
+# NOTE: Ceph is used as backend for
+# nova, cinder and ceph-radosgw
 
 openstack-dashboard:
   openstack-origin: cloud:trusty-kilo
