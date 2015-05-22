@@ -20,13 +20,37 @@ This example architecture uses at a minimum nova-compute and quantum-gateway dep
 
 NON-DVR
 
-    - 1 Compute node: eth0 - juju-br0, eth1 - br-vlan
-    - 1 Network node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
+    - 1 Compute node: 
+        - eth0 - juju-br0 
+            - Connected to untagged 10.16.0.0/24 network
+        - eth1 - br-vlan
+            - Connected to trunk which contains tagged vlans 17 and 18
+
+    - 1 Network node: 
+        - eth0 - juju-br0
+            - Connected to untagged 10.16.0.0/24 network
+        - eth1 - br-vlan
+            - Connected to trunk which contains tagged vlans 17 and 18
+        - eth2 - br-ex
+            - Connected to 10.0.1.0/24 floating pool network
 
 DVR
 
-    - 1 Compute node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
-    - 1 Network node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
+    - 1 Compute node: 
+        - eth0 - juju-br0 
+            - Connected to untagged 10.16.0.0/24 network
+        - eth1 - br-vlan
+            - Connected to trunk which contains tagged vlans 17 and 18
+        - eth2 - br-ex
+            - Connected to 10.0.1.0/24 floating pool network
+
+    - 1 Network node: 
+        - eth0 - juju-br0
+            - Connected to untagged 10.16.0.0/24 network
+        - eth1 - br-vlan
+            - Connected to trunk which contains tagged vlans 17 and 18
+        - eth2 - br-ex
+            - Connected to 10.0.1.0/24 floating pool network
 
 
 The rest of the openstack services can be deployed to servers with 1 network interface seeing as the os-adim, os-data, os-internal have all been flattened into one address space.
@@ -43,7 +67,9 @@ JUJU_BOOTSTRAP_TO=bootstrap.maas sudo -E openstack-installer --charm-config char
 Once the installer ensues and you reach the placement ui, you should place Compute and Neutron services on their respective nodes. Ensure the rest of the services are placed and continue the deployment process.
 
 
-#### Post Deployment
+### Post Deployment
+
+Once all of your services are deployed, there are a few changes that need be made to get everything in a working order.
 
 
 
@@ -375,4 +401,3 @@ ceph-radosgw:
   revocation-check-interval: 600
   use-syslog: "false"
 ```
-
