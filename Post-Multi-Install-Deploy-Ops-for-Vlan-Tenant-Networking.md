@@ -61,7 +61,7 @@ iface juju-br0 inet dhcp
     bridge_ports eth0
 
 
-# eth1 for br-ex
+# eth1 for br-vlan
 auth eth1
 inet eth1 iface manual
 
@@ -70,7 +70,7 @@ down ip l set eth1 down
 post-up  ethtool  -K  eth1  gso off  gro off || true
 
 
-# eth2 for br-vlan
+# eth2 for br-ex
 auto eth2
 iface eth2 inet manual
 
