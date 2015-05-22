@@ -160,7 +160,7 @@ glance:
 neutron-api:
   openstack-origin: cloud:trusty-kilo
   os-admin-network: 10.16.0.0/24
-  vlan-ranges: vnet1:17:200
+  vlan-ranges: vnet1:17:18
   region: RegionOne
   verbose: "false"
   l2-population: "true"
@@ -200,7 +200,7 @@ neutron-openvswitch:
   verbose: "false"
   data-port: br-vlan:eth1
   bridge-mappings: vnet1:br-vlan
-  vlan-ranges: vnet1:17:200
+  vlan-ranges: vnet1:17:18
   
 nova-cloud-controller:
   openstack-origin: cloud:trusty-kilo
@@ -238,7 +238,7 @@ nova-compute:
   migration-auth-type: ssh
   enable-live-migration: "true"
   enable-resize: "true"
-  disk-cachemodes: network=writeback,block=writeback
+  disk-cachemodes: network=writeback,block=none
   config-flags: libvirt_live_migration_flag="VIR_MIGRATE_UNDEFINE_SOURCE,VIR_MIGRATE_PEER2PEER,VIR_MIGRATE_LIVE,VIR_MIGRATE_PERSIST_DEST"
 
 quantum-gateway:
@@ -246,8 +246,8 @@ quantum-gateway:
   instance-mtu: 1400
   database: nova
   database-user: nova
-  ext-port: eth0
-  vlan-ranges: physnet1 vnet1:17:200
+  ext-port: eth2
+  vlan-ranges: physnet1 vnet1:17:18
   flat-network-providers: physnet1
   bridge-mappings: physnet1:br-ex vnet1:br-vlan
   plugin: ovs
@@ -297,7 +297,7 @@ ceph:
 ceph-osd:
   source: cloud:trusty-kilo
   ceph-public-network: 10.16.0.0/24
-  #ceph-cluster-network: 10.16.5.0/24
+  ceph-cluster-network: 10.16.0.0/24
   osd-devices: /dev/sdb /dev/sdc /dev/sdd /dev/sde /dev/sdf /dev/sdg /dev/sdh /dev/sdi
   osd-journal-size: 10240
   osd-reformat: "true"
