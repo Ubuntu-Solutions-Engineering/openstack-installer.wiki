@@ -31,7 +31,7 @@ You should specify a custom charmconf to ensure your openvswitch bridges get cre
 JUJU_BOOTSTRAP_TO=bootstrap.maas sudo -E openstack-installer --charm-config charmconf.yaml --edit-placement
 ```
 
-Once the installer ensues and you reach the placement ui, you should place Compute and Neutron services on their respective nodes. Ensure the rest of the services are place and continue the deployment process.
+Once the installer ensues and you reach the placement ui, you should place Compute and Neutron services on their respective nodes. Ensure the rest of the services are placed and continue the deployment process.
 
 
 #### Post Deployment
