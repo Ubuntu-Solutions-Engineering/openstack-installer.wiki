@@ -7,13 +7,14 @@ I'll add two vlans that exist outside of openstack, e.g. networks where other ha
 
 Network Overview:
 
-MAAS-PXE/OS-ADMIN-NETWORK/OS-DATA-NETWORK/OS-INTERNAL-NETWORK - 10.16.0.0/24 
+MAAS-PXE/FLATTENED OS-NETWORKS - 10.16.0.0/24 
 
 VLAN17-TENANT - 10.16.3.0/24
 
 VLAN18-TENANT - 10.16.4.0/24
 
-Example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of these bridge <-> interface mappings in your charmconf:
+
+This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of these bridge <-> interface mappings in your charmconf:
 
     - 1 Compute node: eth0 - juju-br0, eth1 - br-vlan
     - 1 Network node: eth1 - juju-br0, eth1 - br-vlan, eth2 - br-ex
