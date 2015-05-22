@@ -81,3 +81,236 @@ neutron subnet-create vlan18 --name vlan18-subnet \
   --enable-dhcp --gateway 10.16.4.1 10.16.4.0/24
 ```
 
+
+#### Charmconf
+```yaml
+# DHC KILO CHARMCONF
+# 5/5/2015
+
+openstack-dashboard:
+  openstack-origin: cloud:trusty-kilo
+  neutron-network-vpn: "true"
+  neutron-network-firewall: "true"
+  neutron-network-lb: "true"
+  webroot: /horizon
+  debug: "no"
+  offline-compression: "yes"
+  default-role: Member
+  ubuntu-theme: "yes"
+  prefer-ipv6: "false"
+  use-syslog: "false"
+  
+heat:
+  openstack-origin: cloud:trusty-kilo
+  region: RegionOne 
+  database: heat
+  rabbit-vhost: openstack
+  rabbit-user: heat
+  database-user: heat
+  use-syslog: "false"
+
+juju-gui:
+  password: bdx
+
+keystone:
+  openstack-origin: cloud:trusty-kilo
+  admin-password: bdx
+  verbose: "false"
+  service-port: 5000
+  identity-backend: sql
+  https-service-endpoints: "false"
+  worker-multiplier: 2
+  token-expiration: 3000
+  ldap-server: None
+  keystone-admin-role: Admin
+  service-tenant: services
+  use-syslog: "false"
+  admin-user: admin
+  admin-role: Admin
+  admin-port: 35357
+  use-https: "no"
+  enable-pki: "false"
+  ldap-suffix: None
+  ldap-readonly: "true"
+  keystone-service-admin-role: KeystoneServiceAdmin
+  database: keystone
+  region: RegionOne
+  assignment-backend: sql
+  log-level: WARNING
+  ldap-password: None
+  ldap-config-flags: None
+  debug: "false"
+  prefer-ipv6: "false"
+  database-user: keystone
+  
+glance:
+  openstack-origin: cloud:trusty-kilo
+  os-admin-network: 10.16.0.0/24
+  ceph-osd-replication-count: 1
+  verbose: "false"
+  worker-multiplier: 2
+  use-syslog: "false"
+  rabbit-user: glance
+  prefer-ipv6: "false"
+  database: glance
+  region: RegionOne
+  rabbit-vhost: openstack
+  debug: "false"
+  database-user: glance
+
+neutron-api:
+  openstack-origin: cloud:trusty-kilo
+  os-admin-network: 10.16.0.0/24
+  vlan-ranges: vnet1:17:200
+  region: RegionOne
+  verbose: "false"
+  l2-population: "true"
+  enable-dvr: "true"
+  enable-l3ha: "true"
+  debug: "false"
+  prefer-ipv6: "false"
+  use-syslog: "false"
+  overlay-network-type: vxlan
+  rabbit-user: neutron
+  database: neutron
+  flat-network-providers: physnet1
+  rabbit-vhost: openstack
+  database-user: neutron
+  neutron-external-network:
+  neutron-plugin: ovs
+  neutron-security-groups: "true"
+  worker-multiplier: 2
+  min-l3-agents-per-router: 2
+  quota-network: -1
+  quota-subnet: -1
+  quota-security-group: -1
+  quota-security-group-rule: -1
+  quota-floatingip: -1
+  quota-router: -1
+  quota-pool: -1
+  quota-health-monitors: -1
+  quota-member: -1
+  quota-port: -1
+  
+neutron-openvswitch:
+  disable-security-groups: "false"
+  use-syslog: "false"
+  rabbit-vhost: openstack
+  rabbit-user: neutron
+  debug: "false"
+  verbose: "false"
+  data-port: br-vlan:eth1
+  bridge-mappings: vnet1:br-vlan
+  vlan-ranges: vnet1:17:200
+  
+nova-cloud-controller:
+  openstack-origin: cloud:trusty-kilo
+  os-admin-network: 10.16.0.0/24
+  console-keymap: en-us
+  cpu-allocation-ratio: 16.0
+  quantum-plugin: ovs
+  database-user: nova
+  database: nova
+  neutron-database-user: neutron
+  neutron-database: neutron
+  prefer-ipv6: "false"
+  debug: "false"
+  verbose: "true"
+  use-syslog: "false"
+  worker-multiplier: 2
+  rabbit-user: nova
+  rabbit-vhost: openstack
+  region: RegionOne
+  network-manager: Neutron
+  neutron-external-network:
+  quantum-security-groups: "yes"
+  service-guard: "true"
+
+nova-compute:
+  openstack-origin: cloud:trusty-kilo
+  database-user: nova
+  neutron-database: neutron
+  verbose: "false"
+  use-syslog: "false"
+  database: nova
+  libvirt-image-backend: rbd
+  ceph-osd-replication-count: 1
+  multi-host: "no"
+  migration-auth-type: ssh
+  enable-live-migration: "true"
+  enable-resize: "true"
+  disk-cachemodes: network=writeback,block=writeback
+  config-flags: libvirt_live_migration_flag="VIR_MIGRATE_UNDEFINE_SOURCE,VIR_MIGRATE_PEER2PEER,VIR_MIGRATE_LIVE,VIR_MIGRATE_PERSIST_DEST"
+
+quantum-gateway:
+  openstack-origin: cloud:trusty-kilo
+  instance-mtu: 1400
+  database: nova
+  database-user: nova
+  ext-port: eth0
+  vlan-ranges: physnet1 vnet1:17:200
+  flat-network-providers: physnet1
+  bridge-mappings: physnet1:br-ex vnet1:br-vlan
+  plugin: ovs
+  run-internal-router: leader
+  use-syslog: "false"
+  ha-legacy-mode: "false"
+  verbose: "false"
+  nova-rabbit-vhost: openstack
+  rabbit-user: neutron
+  nova-rabbit-user: nova
+  ha-bindiface: eth0
+  nagios_servicegroups:
+  ha-mcastport: 5409
+  data-port: br-vlan:eth1
+  enable-l3-agent: "true"
+  nagios_context: juju
+  rabbit-vhost: openstack
+  debug: "false"
+  
+cinder:
+  openstack-origin: cloud:trusty-kilo
+  os-admin-network: 10.16.0.0/24
+  glance-api-version: 2
+  block-device: None
+  ceph-osd-replication-count: 1
+  region: RegionOne
+  debug: "false"
+  database-user: cinder
+  rabbit-vhost: openstack
+  database: cinder
+  api-listening-port: 8776
+  enabled-services: all
+  verbose: "false"
+  use-syslog: "false"
+  worker-multiplier: 2
+  overwrite: "false"
+  
+cinder-ceph:
+  ceph-osd-replication-count: 1
+
+ceph:
+  source: cloud:trusty-kilo
+  fsid: "f649b7fa-1f21-11e4-8efd-685b358b0b5c"
+  monitor-secret: AQC6COVTsLKSABAA1Xjw8B0Hnv0KJzDEQuGpdw==
+  ceph-public-network: 10.16.0.0/24
+
+ceph-osd:
+  source: cloud:trusty-kilo
+  ceph-public-network: 10.16.0.0/24
+  #ceph-cluster-network: 10.16.5.0/24
+  osd-devices: /dev/sdb /dev/sdc /dev/sdd /dev/sde /dev/sdf /dev/sdg /dev/sdh /dev/sdi
+  osd-journal-size: 10240
+  osd-reformat: "true"
+  osd-format: xfs
+  
+ceph-radosgw:
+  source: cloud:trusty-kilo
+  use-embedded-webserver: "true"
+  use-ceph-optimised-packages: "true"
+  region: RegionOne
+  cache-size: 500
+  revocation-check-interval: 600
+  use-syslog: "false"
+```
+
