@@ -84,7 +84,7 @@ neutron subnet-create vlan18 --name vlan18-subnet \
 
 #### Charmconf
 ```yaml
-# TENANT VLAN CHARMCONF
+# TENANT VLAN + DVR CHARMCONF
 
 openstack-dashboard:
   openstack-origin: cloud:trusty-kilo
@@ -199,7 +199,7 @@ neutron-openvswitch:
   debug: "false"
   verbose: "false"
   data-port: br-vlan:eth1
-  bridge-mappings: vnet1:br-vlan
+  bridge-mappings: physnet1:br-ex vnet1:br-vlan
   vlan-ranges: vnet1:17:18
   
 nova-cloud-controller:
