@@ -18,9 +18,14 @@ VLAN18-TENANT - 10.16.4.0/24
 
 This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of these bridge <-> interface mappings in your charmconf (the naming is arbitrary):
 
+NON-DVR
     - 1 Compute node: eth0 - juju-br0, eth1 - br-vlan
-    - 1 Network node: eth1 - juju-br0, eth1 - br-vlan, eth2 - br-ex
- 
+    - 1 Network node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
+
+DVR
+    - 1 Compute node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
+    - 1 Network node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
+
 
 The rest of the openstack services can be deployed to servers with 1 network interface seeing as the os-adim, os-data, os-internal have all been flattened into one address space.
 
@@ -38,6 +43,62 @@ Once the installer ensues and you reach the placement ui, you should place Compu
 
 #### Post Deployment
 
+
+
+
+### Compute + Network node interfaces - DVR
+
+```bash
+# eth0 used by juju-br0
+auto eth0
+iface eth0 inet manual
+
+# Bridge to use for LXC/KVM containers
+auto juju-br0
+iface juju-br0 inet dhcp
+    bridge_ports eth0
+
+
+# eth1 for br-ex
+auth eth1
+inet eth1 iface manual
+
+up ip l set eth1 up
+down ip l set eth1 down
+post-up  ethtool  -K  eth1  gso off  gro off || true
+
+
+# eth2 for br-vlan
+auto eth2
+iface eth2 inet manual
+
+up ip l set eth2 up
+down ip l set eth2 down
+post-up  ethtool  -K  eth2  gso off  gro off || true
+```
+
+For non-DVR everything is pretty much the same, but you only need 2 interfaces on your compute node.
+
+### NON-DVR Compute node interfaces
+```bash
+# eth0 used by juju-br0
+auto eth0
+iface eth0 inet manual
+
+# Bridge to use for LXC/KVM containers
+auto juju-br0
+iface juju-br0 inet dhcp
+    bridge_ports eth0
+
+
+# eth1 for br-vlan
+auth eth1
+inet eth1 iface manual
+
+up ip l set eth1 up
+down ip l set eth1 down
+post-up  ethtool  -K  eth1  gso off  gro off || true
+````
 
 
 
