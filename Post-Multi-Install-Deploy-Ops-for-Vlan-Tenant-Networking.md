@@ -69,7 +69,10 @@ Once the installer ensues and you reach the placement ui, you should place Compu
 
 ### Post Deployment
 
-Once all of your services are deployed, there are a few changes that need be made to get everything in a working order.
+Once all of your services are deployed, there are a few changes that need be made to get everything in a working order. The first of which is to disable juju from changing any changes that are made to the node or service configs. We can accomplish this by running
+```bash
+juju block all-changes
+```
 
 
 
@@ -107,7 +110,7 @@ post-up  ethtool  -K  eth2  gso off  gro off || true
 
 For non-DVR everything is pretty much the same, but you only need 2 interfaces on your compute node.
 
-### NON-DVR Compute node interfaces
+### Compute node interfaces - NON-DVR
 ```bash
 # eth0 used by juju-br0
 auto eth0
