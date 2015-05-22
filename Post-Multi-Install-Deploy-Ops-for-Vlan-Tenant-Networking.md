@@ -9,6 +9,8 @@ Network Overview:
 
 MAAS-PXE/FLATTENED OS-NETWORKS - 10.16.0.0/24 
 
+EXTERNAL/FLOATING - 10.0.1.0/24
+
 VLAN17-TENANT - 10.16.3.0/24
 
 VLAN18-TENANT - 10.16.4.0/24
@@ -39,18 +41,43 @@ Once the installer ensues and you reach the placement ui, you should place Compu
 
 
 
-### Rectify External Network
+### Rectify Networks
 
 ```bash
 source ~/.cloud-install/openstack-admin-rc
 
+neutron net-create 10.0.1.0-floating -- --router:external=true \
+  --provider:network_type=flat \
+  --provider:physical_network=physnet1
+
+neutron net-create vlan17 -- --router:external=false \
+  --provider:network_type=vlan \
+  --provider:physical_network=vnet1 \
+  --provider:segmentation_id=17 \
+  --shared
+
+neutron net-create vlan18 -- --router:external=false \
+  --provider:network_type=vlan \
+  --provider:physical_network=vnet1 \
+  --provider:segmentation_id=18 \
+  --shared
 ```
 
-### Rectify External Network 2
+### Rectify Subnets
 
 ```bash
 source ~/.cloud-install/openstack-admin-rc
 
-```
+neutron subnet-create 10.0.1.0-floating --name 10.0.1.0-floating-subnet \
+  --allocation-pool start=10.0.1.100,end=10.0.1.100 \
+  --disable-dhcp --gateway 10.0.1.0 10.0.1.0/24
 
+neutron subnet-create vlan17 --name vlan17-subnet \
+  --allocation-pool start=10.16.3.101,end=10.16.3.200 \
+  --enable-dhcp --gateway 10.16.3.1 10.16.3.0/24
+
+neutron subnet-create vlan18 --name vlan18-subnet \
+  --allocation-pool start=10.16.4.101,end=10.16.4.200 \
+  --enable-dhcp --gateway 10.16.4.1 10.16.4.0/24
+```
 
