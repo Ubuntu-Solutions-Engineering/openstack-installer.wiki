@@ -320,6 +320,7 @@ nova-cloud-controller:
 
 nova-compute:
   openstack-origin: cloud:trusty-kilo
+  flat-interface: eth2
   database-user: nova
   neutron-database: neutron
   verbose: "false"
