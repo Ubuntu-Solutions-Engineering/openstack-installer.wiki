@@ -69,7 +69,7 @@ Once the installer ensues and you reach the placement ui, you should place Compu
 
 ### Post Deployment
 
-Once all of your services are deployed, there are a few changes that need be made to get everything in a working order. The first of which is to disable juju from changing any changes that are made to the node or service configs. We can accomplish this by running
+Once all of your services are deployed, there are a few changes that need be made to get everything in a working order. The first of which is to disable juju from reverting any changes that are made to the node or service configs. We can accomplish this by running
 ```bash
 juju block all-changes
 ```
