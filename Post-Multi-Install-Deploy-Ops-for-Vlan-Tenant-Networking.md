@@ -109,11 +109,11 @@ heat:
   use-syslog: "false"
 
 juju-gui:
-  password: bdx
+  password: password
 
 keystone:
   openstack-origin: cloud:trusty-kilo
-  admin-password: bdx
+  admin-password: password
   verbose: "false"
   service-port: 5000
   identity-backend: sql
