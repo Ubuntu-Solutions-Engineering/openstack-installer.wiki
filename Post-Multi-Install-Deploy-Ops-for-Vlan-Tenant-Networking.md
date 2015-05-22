@@ -19,10 +19,12 @@ VLAN18-TENANT - 10.16.4.0/24
 This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of these bridge <-> interface mappings in your charmconf (the naming is arbitrary):
 
 NON-DVR
+
     - 1 Compute node: eth0 - juju-br0, eth1 - br-vlan
     - 1 Network node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
 
 DVR
+
     - 1 Compute node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
     - 1 Network node: eth0 - juju-br0, eth1 - br-vlan, eth2 - br-ex
 
