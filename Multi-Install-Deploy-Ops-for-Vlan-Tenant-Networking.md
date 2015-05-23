@@ -243,6 +243,8 @@ neutron subnet-create vlan18 --name vlan18-subnet \
 
 ### Create and connect routers
 ```bash
+source ~/.cloud-install/openstack-admin-rc
+
 neutron router-create vlan17-router
 neutron router-create vlan18-router
 
