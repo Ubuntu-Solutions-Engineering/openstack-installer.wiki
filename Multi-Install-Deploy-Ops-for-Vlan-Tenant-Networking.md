@@ -497,9 +497,9 @@ ceph-radosgw:
 
 
 
-### Config files
+### Config files for DVR
 ```bash
-# ml2_conf.ini
+# neutron/plugins/ml2/ml2_conf.ini
 ###############################################################################
 # [ WARNING ]
 # Configuration file maintained by Juju. Local changes may be overwritten.
