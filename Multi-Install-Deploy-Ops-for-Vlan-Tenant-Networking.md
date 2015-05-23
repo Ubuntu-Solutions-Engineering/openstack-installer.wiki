@@ -146,7 +146,56 @@ on each the compute and network nodes.
 
 The for a DVR config openvswitch should show the compute and network node's bridges and interfaces to look like the following
 ```bash
-
+ubuntu@network:~$ sudo ovs-vsctl show
+8f7992a6-fffc-43d6-b7ab-a1968a44269a
+    Bridge br-vlan
+        Port br-vlan
+            Interface br-vlan
+                type: internal
+        Port phy-br-vlan
+            Interface phy-br-vlan
+                type: patch
+                options: {peer=int-br-vlan}
+        Port "eth1"
+            Interface "eth1"
+    Bridge br-tun
+        fail_mode: secure
+        Port patch-int
+            Interface patch-int
+                type: patch
+                options: {peer=patch-tun}
+        Port br-tun
+            Interface br-tun
+                type: internal
+    Bridge br-ex
+        Port br-ex
+            Interface br-ex
+                type: internal
+        Port "eth0"
+            Interface "eth0"
+        Port phy-br-ex
+            Interface phy-br-ex
+                type: patch
+                options: {peer=int-br-ex}
+    Bridge br-int
+        fail_mode: secure
+        Port int-br-ex
+            Interface int-br-ex
+                type: patch
+                options: {peer=phy-br-ex}
+        Port patch-tun
+            Interface patch-tun
+                type: patch
+                options: {peer=patch-int}
+        Port br-int
+            Interface br-int
+                type: internal
+        Port int-br-vlan
+            Interface int-br-vlan
+                type: patch
+                options: {peer=phy-br-vlan}
+    ovs_version: "2.3.1"
+```
 
 
 
