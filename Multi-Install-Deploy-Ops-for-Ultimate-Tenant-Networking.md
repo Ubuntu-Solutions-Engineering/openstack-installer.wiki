@@ -66,7 +66,7 @@ juju block all-changes
 After instructing juju not to overwrite your changes, edit your network interfaces file to reflect the following given your nodes respective interfaces.
 
 
-### Compute + Network node interfaces - DVR
+### Network node interfaces file
 
 ```bash
 # eth0 used by juju-br0
@@ -96,6 +96,32 @@ up ip l set eth2 up
 down ip l set eth2 down
 post-up  ethtool  -K  eth2  gso off  gro off || true
 ```
+
+### Compute node interfaces
+
+
+```bash
+# eth0 used by juju-br0
+auto eth0
+iface eth0 inet manual
+
+# Bridge to use for LXC/KVM containers
+auto juju-br0
+iface juju-br0 inet dhcp
+    bridge_ports eth0
+
+
+# eth1 for br-vlan
+auth eth1
+inet eth1 iface manual
+
+up ip l set eth1 up
+down ip l set eth1 down
+post-up  ethtool  -K  eth1  gso off  gro off || true
+```
+
+
+
 
 After your interfaces (other than eth0, which should already be configured) are properly configured bring each up with:
 
