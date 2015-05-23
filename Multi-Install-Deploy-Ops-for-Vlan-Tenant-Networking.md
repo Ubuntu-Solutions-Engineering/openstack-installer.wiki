@@ -171,8 +171,8 @@ ubuntu@network:~$ sudo ovs-vsctl show
         Port br-ex
             Interface br-ex
                 type: internal
-        Port "eth0"
-            Interface "eth0"
+        Port "eth2"
+            Interface "eth2"
         Port phy-br-ex
             Interface phy-br-ex
                 type: patch
