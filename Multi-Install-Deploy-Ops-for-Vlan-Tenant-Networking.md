@@ -130,6 +130,27 @@ post-up  ethtool  -K  eth1  gso off  gro off || true
 ````
 
 
+After your interfaces (other than eth0, which should already be configured) are properly configured bring each up with:
+
+```bash
+sudo ifconfig ethX up 0
+```
+
+A few checks to make sure everything is connected and passing traffic correctly and the setup should be complete.
+
+Lets check to ensure the openvswitch ports and bridges are configured correctly. This can be done by executing
+```bash
+sudo ovs-vsctl show
+```
+on each the compute and network nodes.
+
+The for a DVR config openvswitch should show the compute and network node's bridges and interfaces to look like the following
+```bash
+
+
+
+
+
 
 ### Rectify Networks
 
