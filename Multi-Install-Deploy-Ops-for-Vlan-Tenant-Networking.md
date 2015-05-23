@@ -241,8 +241,17 @@ neutron subnet-create vlan18 --name vlan18-subnet \
   --enable-dhcp --gateway 10.16.4.1 10.16.4.0/24
 ```
 
+### Create and connect routers
+```bash
+neutron router-create vlan17-router
+neutron router-create vlan18-router
 
+neutron router-interface-add vlan17-router vlan17-subnet
+neutron router-interface-add vlan18-router vlan18-subnet
 
+neutron router-gateway-set vlan17-router 10.0.1.0-floating
+neutron router-gateway-set vlan18-router 10.0.1.0-floating
+```
 
 #### Charmconf
 Note: The following charmconf includes configs for deploying with ceph as a backend for nova & cinder.
