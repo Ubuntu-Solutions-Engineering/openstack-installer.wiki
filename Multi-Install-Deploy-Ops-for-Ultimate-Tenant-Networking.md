@@ -24,7 +24,7 @@ This example architecture uses at a minimum nova-compute and quantum-gateway dep
 
 #### Example bridge <-> interface mappings for compute
 
-    - 1 Compute node: 
+    - Compute node: 
         - eth0 - juju-br0 
             - Connected to untagged 10.16.0.0/24 network
             - vxlan and gre tunnels overs this network
