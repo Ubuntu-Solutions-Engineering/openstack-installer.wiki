@@ -530,7 +530,7 @@ bridge_mappings = physnet1:br-ex,vnet1:br-vlan
 integration_bridge=br-int
 
 [agent]
-tunnel_types =
+tunnel_types = gre,vxlan
 l2_population = True
 enable_distributed_routing = True
 polling_interval=2
