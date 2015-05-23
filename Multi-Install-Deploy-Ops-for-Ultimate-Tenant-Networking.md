@@ -1,38 +1,28 @@
-# Vlan Tenant Networks with Multi-Install
+# Local GRE, VXLAN, VLAN Tenant Networks for Multi-Install with DVR
 
-There are many options to choose from concerning openstack networking, I'll describe a base case here for a functional vlan tenant network config using the openstack-installer multi-install option. For simplicity I have os-admin/os-data/os-internal all flattened onto 10.16.0.0/24 which is also my maas-pxe net.
-I'll add two vlans that exist outside of openstack, e.g. networks where other hardware hosts live in the datacenter.
+There are many options to choose from concerning openstack networking, I'll describe a base case here for a functional local, gre, vxlan, and vlan tenant network config using the openstack-installer multi-install option. For simplicity I have os-admin/os-data/os-internal all flattened onto 10.16.0.0/24 which is also my maas-pxe net.
+I'll add two vlans that exist outside of openstack, e.g. networks where other hardware hosts live in the datacenter, and 1 each of gre, vxlan, and local tenant network types.
 
 #### Network Overview
 
 MAAS-PXE/FLATTENED OS-NETWORKS - 10.16.0.0/24 
 
-EXTERNAL/FLOATING - 10.0.1.0/24
+EXTERNAL/FLOATING-NET - 10.0.1.0/24
 
-VLAN17-TENANT - 10.16.3.0/24
+VLAN17-TENANT-NET - 10.16.3.0/24
 
-VLAN18-TENANT - 10.16.4.0/24
+VLAN18-TENANT-NET - 10.16.4.0/24
+
+GRE-TENANT-NET - 10.50.0.0/24
+
+VXLAN-TENANT-NET - 10.60.0.0/24
+
+LOCAL-TENANT-NET - 10.70.0.0/24 
 
 
-This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of these bridge <-> interface mappings in your charmconf (the naming is arbitrary):
+This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of the bridge <-> interface mappings in your charmconf (the naming is arbitrary):
 
-NON-DVR
-
-    - 1 Compute node: 
-        - eth0 - juju-br0 
-            - Connected to untagged 10.16.0.0/24 network
-        - eth1 - br-vlan
-            - Connected to trunk which contains tagged vlans 17 and 18
-
-    - 1 Network node: 
-        - eth0 - juju-br0
-            - Connected to untagged 10.16.0.0/24 network
-        - eth1 - br-vlan
-            - Connected to trunk which contains tagged vlans 17 and 18
-        - eth2 - br-ex
-            - Connected to 10.0.1.0/24 floating pool network
-
-DVR
+#### Example bridge <-> interface mappings
 
     - 1 Compute node: 
         - eth0 - juju-br0 
@@ -51,13 +41,13 @@ DVR
             - Connected to 10.0.1.0/24 floating pool network
 
 
-The rest of the openstack services can be deployed to servers with 1 network interface seeing as the os-adim, os-data, os-internal have all been flattened onto one address space.
+The rest of the openstack services can be deployed to servers with 1 network interface seeing as the os-adim, os-data, os-internal networks have all been flattened onto one address space in this config.
 
 
 #### Step #1 Deployment
 
 You should specify a custom charmconf to ensure your openvswitch bridges get created on the correct interfaces (alongside other things), a bootstrap node, and a flag to allow to edit the placements of your services.
-I have pasted a sample charmconf at the towards the bottom of the post, keep in mind that I have included alot of params in my charmconf definition, most of which could be left unspecified (TODO: I'll try to tear out the unnecessary bits that are default params to make it more clear which configs really matter that aren't defaults).  
+I have pasted a sample charmconf towards the bottom of the post, keep in mind that I have included a fair amount  of params in my charmconf definition, most of which could be left unspecified (TODO: I'll try to tear out the unnecessary bits that are default params to make it more clear which configs really matter that aren't defaults).  
 
 ```bash
 JUJU_BOOTSTRAP_TO=bootstrap.maas sudo -E openstack-installer --charm-config charmconf.yaml --edit-placement
