@@ -1,6 +1,6 @@
 # Multi-Floating Pool External Networks with DVR and Local GRE, VXLAN, VLAN Tenant Networks
 
-There are many options to choose from concerning openstack networking, I'll describe a base case here for a functional local, gre, vxlan, and vlan tenant network config using the openstack-installer multi-install option. For simplicity I have os-admin/os-data/os-internal all flattened onto 10.16.0.0/24 which is also my maas-pxe net.
+There are many options to choose from concerning openstack networking. I'll describe a base case here for a functional local, gre, vxlan, and vlan tenant network config using the openstack-installer multi-install option. For simplicity, I have os-admin/os-data/os-internal all flattened onto 10.16.0.0/24, which is also my maas-pxe net.
 I'll add two vlans that exist outside of openstack, e.g. networks where other hardware hosts live in the datacenter, and 1 each of gre, vxlan, and local tenant network types.
 
 #### Network Overview
@@ -20,7 +20,7 @@ VXLAN-TENANT-NET - 10.60.0.0/24
 LOCAL-TENANT-NET - 10.70.0.0/24 
 
 
-This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of the bridge <-> interface mappings in your charmconf (the naming is arbitrary). This could be achieved using only two interfaces, one for your juju-br0, and the other would provide a means of access to your external nets and tenant networks via vlan tags, you would also layer your tenant network traffic over the second interface. To separate things out a little bit I'll use eth0 for juju-br0 and vxlan/gre tunnels, eth1 for br-vlan (vlan tenant networks), and eth2 for external networks.
+This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each it's own server (physical or virtual....we'll use physical here). You will want to ensure consistency of the bridge <-> interface mappings in your charmconf (the naming is arbitrary). This could be achieved using only two interfaces, one for your juju-br0, and the other would provide a means of access to your external nets and tenant networks via vlan tags, you would also layer your tenant network traffic over the second interface. To separate things out a little bit I'll use eth0 for juju-br0 and vxlan/gre tunnels, eth1 for br-vlan (vlan tenant networks), and eth2 for external networks.
 
 #### Example bridge <-> interface mappings
 
@@ -48,7 +48,7 @@ The rest of the openstack services can be deployed to servers with 1 network int
 
 #### Step #1 Deployment
 
-You should specify a custom charmconf to ensure your openvswitch bridges get created on the correct interfaces (alongside other things), also a bootstrap node, and a flag to allow to edit the placements of your services.
+A custom charmconf should be specified to ensure your openvswitch bridges get created on the correct interfaces (alongside other things), also a bootstrap node, and a flag to allow to edit the placements of your services.
 I have pasted a sample charmconf towards the bottom of the post, keep in mind that I have included a fair amount of params in my charmconf definition, most of which could be left unspecified (TODO: I'll try to tear out the unnecessary bits that are default params to make it more clear which configs really matter that aren't defaults).  
 
 ```bash
