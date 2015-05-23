@@ -204,9 +204,20 @@ I have listed my config files for nova.conf, neutron.conf, l3_agent.ini, and ml2
 ```bash
 source ~/.cloud-install/openstack-admin-rc
 
-neutron net-create 10.0.1.0-floating -- --router:external=true \
-  --provider:network_type=flat \
-  --provider:physical_network=physnet1
+neutron net-create 10.16.100.0-floating -- --router:external=true \
+  --provider:network_type=vlan \
+  --provider:physical_network=vnet0 \
+  --provider:segmentation_id=100
+
+neutron net-create 10.16.101.0-floating -- --router:external=true \
+  --provider:network_type=vlan \
+  --provider:physical_network=vnet0 \
+  --provider:segmentation_id=101
+
+neutron net-create 10.16.102.0-floating -- --router:external=true \
+  --provider:network_type=vlan \
+  --provider:physical_network=vnet0 \
+  --provider:segmentation_id=102
 
 neutron net-create vlan17 -- --router:external=false \
   --provider:network_type=vlan \
@@ -226,9 +237,18 @@ neutron net-create vlan18 -- --router:external=false \
 ```bash
 source ~/.cloud-install/openstack-admin-rc
 
-neutron subnet-create 10.0.1.0-floating --name 10.0.1.0-floating-subnet \
-  --allocation-pool start=10.0.1.101,end=10.0.1.200 \
-  --disable-dhcp --gateway 10.0.1.0 10.0.1.0/24
+
+neutron subnet-create 10.16.100.0-floating --name 10.16.100.0-floating-subnet \
+  --allocation-pool start=10.16.100.101,end=10.16.100.200 \
+  --disable-dhcp --gateway 10.16.100.0 10.16.100.0/24
+
+neutron subnet-create 10.16.101.0-floating --name 10.16.101.0-floating-subnet \
+  --allocation-pool start=10.16.101.101,end=10.16.101.200 \
+  --disable-dhcp --gateway 10.16.101.0 10.16.101.0/24
+
+neutron subnet-create 10.16.102.0-floating --name 10.16.102.0-floating-subnet \
+  --allocation-pool start=10.16.102.101,end=10.16.102.200 \
+  --disable-dhcp --gateway 10.16.102.0 10.16.102.0/24
 
 neutron subnet-create vlan17 --name vlan17-subnet \
   --allocation-pool start=10.16.3.101,end=10.16.3.200 \
