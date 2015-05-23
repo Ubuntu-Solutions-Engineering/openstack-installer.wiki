@@ -72,7 +72,7 @@ Once all of your services are deployed, there are a few changes that need be mad
 juju block all-changes
 ```
 
-
+Edit your network interfaces file to reflect the following given your nodes respective interfaces.
 
 
 ### Compute + Network node interfaces - DVR
@@ -106,7 +106,7 @@ down ip l set eth2 down
 post-up  ethtool  -K  eth2  gso off  gro off || true
 ```
 
-For non-DVR everything is pretty much the same, but you only need 2 interfaces on your compute node.
+For non-DVR everything is exactly the same for the network node, and the change is you only <bold>need</bold> 2 interfaces on your compute node.
 
 ### Compute node interfaces - NON-DVR
 ```bash
