@@ -235,7 +235,7 @@ neutron net-create vlan18 -- --router:external=false \
 source ~/.cloud-install/openstack-admin-rc
 
 neutron subnet-create 10.0.1.0-floating --name 10.0.1.0-floating-subnet \
-  --allocation-pool start=10.0.1.100,end=10.0.1.100 \
+  --allocation-pool start=10.0.1.101,end=10.0.1.200 \
   --disable-dhcp --gateway 10.0.1.0 10.0.1.0/24
 
 neutron subnet-create vlan17 --name vlan17-subnet \
