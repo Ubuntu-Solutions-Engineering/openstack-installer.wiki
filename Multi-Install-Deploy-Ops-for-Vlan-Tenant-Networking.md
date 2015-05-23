@@ -1,4 +1,4 @@
-# Vlan Tenant Networks with Multi-install
+# Vlan Tenant Networks with Multi-Install
 
 There are many options to choose from concerning openstack networking, I'll describe a base case here for a functional vlan tenant network config using the openstack-installer multi-install option. For simplicity I have os-admin/os-data/os-internal all flattened onto 10.16.0.0/24 which is also my maas-pxe net.
 I'll add two vlans that exist outside of openstack, e.g. networks where other hardware hosts live in the datacenter.
@@ -348,7 +348,7 @@ neutron-api:
   debug: "false"
   prefer-ipv6: "false"
   use-syslog: "false"
-  overlay-network-type: vxlan
+  overlay-network-type: gre vxlan
   rabbit-user: neutron
   database: neutron
   flat-network-providers: physnet1
@@ -393,7 +393,7 @@ nova-cloud-controller:
   neutron-database: neutron
   prefer-ipv6: "false"
   debug: "false"
-  verbose: "true"
+  verbose: "false"
   use-syslog: "false"
   worker-multiplier: 2
   rabbit-user: nova
