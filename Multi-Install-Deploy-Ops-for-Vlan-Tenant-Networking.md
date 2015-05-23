@@ -65,7 +65,7 @@ JUJU_BOOTSTRAP_TO=bootstrap.maas sudo -E openstack-installer --charm-config char
 Once the installer ensues and you reach the placement ui, you should place Compute and Neutron services on their respective nodes. Ensure the rest of the services are placed and continue the deployment process.
 
 
-### Post Deployment
+#### Step #2 Post Deployment
 
 Once all of your services are deployed, there are a few changes that need be made to get everything in a working order. The first of which is to disable juju from reverting any changes that are made to the node or service configs. We can accomplish this by running
 ```bash
