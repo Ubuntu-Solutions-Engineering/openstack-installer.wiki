@@ -240,15 +240,15 @@ source ~/.cloud-install/openstack-admin-rc
 
 neutron subnet-create 10.16.100.0-floating --name 10.16.100.0-floating-subnet \
   --allocation-pool start=10.16.100.101,end=10.16.100.200 \
-  --disable-dhcp --gateway 10.16.100.0 10.16.100.0/24
+  --disable-dhcp --gateway 10.16.100.1 10.16.100.0/24
 
 neutron subnet-create 10.16.101.0-floating --name 10.16.101.0-floating-subnet \
   --allocation-pool start=10.16.101.101,end=10.16.101.200 \
-  --disable-dhcp --gateway 10.16.101.0 10.16.101.0/24
+  --disable-dhcp --gateway 10.16.101.1 10.16.101.0/24
 
 neutron subnet-create 10.16.102.0-floating --name 10.16.102.0-floating-subnet \
   --allocation-pool start=10.16.102.101,end=10.16.102.200 \
-  --disable-dhcp --gateway 10.16.102.0 10.16.102.0/24
+  --disable-dhcp --gateway 10.16.102.1 10.16.102.0/24
 
 neutron subnet-create vlan17 --name vlan17-subnet \
   --allocation-pool start=10.16.3.101,end=10.16.3.200 \
