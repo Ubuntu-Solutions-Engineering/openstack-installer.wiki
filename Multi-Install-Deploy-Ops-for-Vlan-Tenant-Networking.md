@@ -518,7 +518,7 @@ tunnel_id_ranges = 500:1000
 vni_ranges = 1001:2000
 
 [ml2_type_vlan]
-network_vlan_ranges = physnet1,vnet1:17:200 
+network_vlan_ranges = physnet1,vnet1:17:18
 
 [ml2_type_flat]
 flat_networks = *
