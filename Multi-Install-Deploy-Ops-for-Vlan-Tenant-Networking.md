@@ -197,7 +197,12 @@ ubuntu@network:~$ sudo ovs-vsctl show
     ovs_version: "2.3.1"
 ```
 
+### Edit Openstack Service Configs
+We can rely on the values provided by juju for the majority of the configs, and the default values for the rest. I thought I would specify a few that are pertinent in this use case.
 
+
+
+I have listed my config files for nova.conf, neutron.conf, l3_agent.ini, and ml2_conf.ini, dhcp_agent.ini, and metadata_agent.ini at the bottom of the page for reference.
 
 
 
