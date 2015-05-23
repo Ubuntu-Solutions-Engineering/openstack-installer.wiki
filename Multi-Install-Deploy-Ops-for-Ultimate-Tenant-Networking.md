@@ -30,8 +30,6 @@ This example architecture uses at a minimum nova-compute and quantum-gateway dep
             - vxlan and gre tunnels overs this network
         - eth1 - br-vlan
             - Connected to trunk which contains tagged vlans for tenant networks
-        - eth2 - br-ex
-            - Connected to trunk which contains tagged vlans for external networks
 
     - 1 Network node: 
         - eth0 - juju-br0
