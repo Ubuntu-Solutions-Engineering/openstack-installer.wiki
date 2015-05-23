@@ -498,8 +498,10 @@ ceph-radosgw:
 
 
 ### Config files for DVR
+```
+neutron/plugins/ml2/ml2_conf.ini
+```
 ```bash
-# neutron/plugins/ml2/ml2_conf.ini
 ###############################################################################
 # [ WARNING ]
 # Configuration file maintained by Juju. Local changes may be overwritten.
@@ -537,4 +539,32 @@ arp_responder=True
 [securitygroup]
 enable_security_group = True
 firewall_driver = neutron.agent.linux.iptables_firewall.OVSHybridIptablesFirewallDriver
+```
+```
+/etc/neutron/l3_agent.ini
+```
+```bash
+###############################################################################
+# [ WARNING ]
+# Configuration file maintained by Juju. Local changes may be overwritten.
+###############################################################################
+[DEFAULT]
+interface_driver = neutron.agent.linux.interface.OVSInterfaceDriver
+auth_url = http://10.16.0.100:5000/v2.0
+auth_region = RegionOne
+admin_tenant_name = services
+admin_user = nova
+admin_password = NChss2kWZL7TwHY3mJTKm3H96H9ZjMYjMTZGdS5KcrszgRtJjdKNcKG8HC9sFrrS
+root_helper = sudo /usr/bin/neutron-rootwrap /etc/neutron/rootwrap.conf
+handle_internal_only_routers = True
+router_delete_namespaces = False
+use_namespaces = True
+
+# Set empty to allow multiple external floating pools
+external_network_bridge =
+gateway_external_network_id =
+
+enable_metadata_proxy = True
+ovs_use_veth = True
+agent_mode = dvr_snat
 ```
