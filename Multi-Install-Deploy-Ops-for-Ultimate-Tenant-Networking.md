@@ -1,4 +1,4 @@
-# Multi-Floating Pool External Networks with DVR and Local GRE, VXLAN, VLAN Tenant Networks
+# Local, GRE, VXLAN, VLAN Tenant Networks
 
 There are many options to choose from concerning openstack networking. I'll describe a base case here for a functional local, gre, vxlan, and vlan tenant network config using the openstack-installer multi-install option. For simplicity, I have os-admin/os-data/os-internal all flattened onto 10.16.0.0/24, which is also my maas-pxe net.
 I'll add two vlans that exist outside of openstack, e.g. networks where other hardware hosts live in the datacenter, and 1 each of gre, vxlan, and local tenant network types.
