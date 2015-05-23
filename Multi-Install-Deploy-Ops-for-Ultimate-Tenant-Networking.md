@@ -487,8 +487,7 @@ ceph-radosgw:
 
 
 
-
-### Config files for DVR
+### Compute Config Files
 ```
 neutron/plugins/ml2/ml2_conf.ini
 ```
@@ -515,7 +514,7 @@ network_vlan_ranges = physnet1,vnet1:17:18
 flat_networks = *
 
 [ovs]
-enable_tunneling = False
+enable_tunneling = True
 local_ip = 10.16.0.109
 bridge_mappings = physnet1:br-ex,vnet1:br-vlan
 integration_bridge=br-int
@@ -557,7 +556,7 @@ gateway_external_network_id =
 
 enable_metadata_proxy = True
 ovs_use_veth = True
-agent_mode = dvr_snat
+agent_mode = dvr
 ```
 
 ![](https://raw.githubusercontent.com/jamesbeedy/kilo_ops/master/imgs/Screenshot%202015-05-22%2023.45.15.png)
