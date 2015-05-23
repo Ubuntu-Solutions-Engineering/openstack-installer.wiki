@@ -308,7 +308,7 @@ glance:
 neutron-api:
   openstack-origin: cloud:trusty-kilo
   os-admin-network: 10.16.0.0/24
-  vlan-ranges: vnet1:17:18
+  vlan-ranges: physnet1 vnet1:17:18
   region: RegionOne
   verbose: "false"
   l2-population: "true"
@@ -346,9 +346,9 @@ neutron-openvswitch:
   rabbit-user: neutron
   debug: "false"
   verbose: "false"
-  data-port: br-vlan:eth1
+  data-port: br-ex:eth0 br-vlan:eth1
   bridge-mappings: physnet1:br-ex vnet1:br-vlan
-  vlan-ranges: vnet1:17:18
+  vlan-ranges: physnet1 vnet1:17:18
   
 nova-cloud-controller:
   openstack-origin: cloud:trusty-kilo
