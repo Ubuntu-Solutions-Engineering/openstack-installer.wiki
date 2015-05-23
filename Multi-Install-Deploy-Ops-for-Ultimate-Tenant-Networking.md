@@ -313,7 +313,7 @@ neutron-api:
   verbose: "false"
   l2-population: "true"
   enable-dvr: "true"
-  enable-l3ha: "true"
+  enable-l3ha: "false"
   debug: "false"
   prefer-ipv6: "false"
   use-syslog: "false"
