@@ -57,6 +57,7 @@ The rest of the openstack services can be deployed to servers with 1 network int
 #### Step #1 Deployment
 
 You should specify a custom charmconf to ensure your openvswitch bridges get created on the correct interfaces (alongside other things), a bootstrap node, and a flag to allow to edit the placements of your services.
+I have pasted a sample charmconf at the towards the bottom of the post, keep in mind that I have included alot of params in my charmconf definition, most of which could be left unspecified (TODO: I'll try to tear out the unnecessary bits that are default params to make it more clear which configs really matter that aren't defaults).  
 
 ```bash
 JUJU_BOOTSTRAP_TO=bootstrap.maas sudo -E openstack-installer --charm-config charmconf.yaml --edit-placement
