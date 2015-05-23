@@ -22,7 +22,7 @@ LOCAL-TENANT-NET - 10.70.0.0/24
 
 This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each it's own server (physical or virtual....we'll use physical here). You will want to ensure consistency of the bridge <-> interface mappings in your charmconf (the naming is arbitrary). This could be achieved using only two interfaces, one for your juju-br0, and the other would provide a means of access to your external nets and tenant networks via vlan tags, you would also layer your tenant network traffic over the second interface. To separate things out a little bit I'll use eth0 for juju-br0 and vxlan/gre tunnels, eth1 for br-vlan (vlan tenant networks), and eth2 for external networks.
 
-#### Example bridge <-> interface mappings
+#### Example bridge <-> interface mappings for compute
 
     - 1 Compute node: 
         - eth0 - juju-br0 
