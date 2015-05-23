@@ -51,7 +51,7 @@ DVR
             - Connected to 10.0.1.0/24 floating pool network
 
 
-The rest of the openstack services can be deployed to servers with 1 network interface seeing as the os-adim, os-data, os-internal have all been flattened into one address space.
+The rest of the openstack services can be deployed to servers with 1 network interface seeing as the os-adim, os-data, os-internal have all been flattened onto one address space.
 
 
 #### Step #1 Deployment
@@ -510,7 +510,7 @@ tenant_network_types = gre,vxlan,vlan,flat
 mechanism_drivers = openvswitch,l2population
 
 [ml2_type_gre]
-tunnel_id_ranges = 1:1000
+tunnel_id_ranges = 500:1000
 
 [ml2_type_vxlan]
 vni_ranges = 1001:2000
