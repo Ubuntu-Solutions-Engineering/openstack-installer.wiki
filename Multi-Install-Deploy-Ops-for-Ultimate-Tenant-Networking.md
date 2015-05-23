@@ -1,4 +1,4 @@
-# Local GRE, VXLAN, VLAN Tenant Networks for Multi-Install with DVR
+# Multi-Floating Pool External Networks with DVR and Local GRE, VXLAN, VLAN Tenant Networks
 
 There are many options to choose from concerning openstack networking, I'll describe a base case here for a functional local, gre, vxlan, and vlan tenant network config using the openstack-installer multi-install option. For simplicity I have os-admin/os-data/os-internal all flattened onto 10.16.0.0/24 which is also my maas-pxe net.
 I'll add two vlans that exist outside of openstack, e.g. networks where other hardware hosts live in the datacenter, and 1 each of gre, vxlan, and local tenant network types.
@@ -20,25 +20,27 @@ VXLAN-TENANT-NET - 10.60.0.0/24
 LOCAL-TENANT-NET - 10.70.0.0/24 
 
 
-This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of the bridge <-> interface mappings in your charmconf (the naming is arbitrary):
+This example architecture uses at a minimum nova-compute and quantum-gateway deployed to each its own server (physical or virtual....we'll use physical here). You will want to ensure consistency of the bridge <-> interface mappings in your charmconf (the naming is arbitrary). This could be achieved using only two interfaces, one for your juju-br0, and the other would provide a means of access to your external nets and tenant networks via vlan tags, you would also layer your tenant network traffic over the second interface. To separate things out a little bit I'll use eth0 for juju-br0 and vxlan/gre tunnels, eth1 for br-vlan (vlan tenant networks), and eth2 for external networks.
 
 #### Example bridge <-> interface mappings
 
     - 1 Compute node: 
         - eth0 - juju-br0 
             - Connected to untagged 10.16.0.0/24 network
+            - vxlan and gre tunnels overs this network
         - eth1 - br-vlan
-            - Connected to trunk which contains tagged vlans 17 and 18
+            - Connected to trunk which contains tagged vlans for tenant networks
         - eth2 - br-ex
-            - Connected to 10.0.1.0/24 floating pool network
+            - Connected to trunk which contains tagged vlans for external networks
 
     - 1 Network node: 
         - eth0 - juju-br0
             - Connected to untagged 10.16.0.0/24 network
+            - vxlan and gre tunnels over this network
         - eth1 - br-vlan
-            - Connected to trunk which contains tagged vlans 17 and 18
+            - Connected to trunk which contains tagged vlans for tenant networks
         - eth2 - br-ex
-            - Connected to 10.0.1.0/24 floating pool network
+            - Connected to trunk which contains tagged vlans for external networks
 
 
 The rest of the openstack services can be deployed to servers with 1 network interface seeing as the os-adim, os-data, os-internal networks have all been flattened onto one address space in this config.
@@ -46,8 +48,8 @@ The rest of the openstack services can be deployed to servers with 1 network int
 
 #### Step #1 Deployment
 
-You should specify a custom charmconf to ensure your openvswitch bridges get created on the correct interfaces (alongside other things), a bootstrap node, and a flag to allow to edit the placements of your services.
-I have pasted a sample charmconf towards the bottom of the post, keep in mind that I have included a fair amount  of params in my charmconf definition, most of which could be left unspecified (TODO: I'll try to tear out the unnecessary bits that are default params to make it more clear which configs really matter that aren't defaults).  
+You should specify a custom charmconf to ensure your openvswitch bridges get created on the correct interfaces (alongside other things), also a bootstrap node, and a flag to allow to edit the placements of your services.
+I have pasted a sample charmconf towards the bottom of the post, keep in mind that I have included a fair amount of params in my charmconf definition, most of which could be left unspecified (TODO: I'll try to tear out the unnecessary bits that are default params to make it more clear which configs really matter that aren't defaults).  
 
 ```bash
 JUJU_BOOTSTRAP_TO=bootstrap.maas sudo -E openstack-installer --charm-config charmconf.yaml --edit-placement
@@ -63,7 +65,7 @@ Once all of your services are deployed, there are a few changes that need be mad
 juju block all-changes
 ```
 
-Edit your network interfaces file to reflect the following given your nodes respective interfaces.
+After instructing juju not to overwrite your changes, edit your network interfaces file to reflect the following given your nodes respective interfaces.
 
 
 ### Compute + Network node interfaces - DVR
@@ -97,30 +99,6 @@ down ip l set eth2 down
 post-up  ethtool  -K  eth2  gso off  gro off || true
 ```
 
-For non-DVR everything is exactly the same for the network node, and the change is you only <bold>need</bold> 2 interfaces on your compute node.
-
-### Compute node interfaces - NON-DVR
-```bash
-# eth0 used by juju-br0
-auto eth0
-iface eth0 inet manual
-
-# Bridge to use for LXC/KVM containers
-auto juju-br0
-iface juju-br0 inet dhcp
-    bridge_ports eth0
-
-
-# eth1 for br-vlan
-auth eth1
-inet eth1 iface manual
-
-up ip l set eth1 up
-down ip l set eth1 down
-post-up  ethtool  -K  eth1  gso off  gro off || true
-````
-
-
 After your interfaces (other than eth0, which should already be configured) are properly configured bring each up with:
 
 ```bash
@@ -129,7 +107,7 @@ sudo ifconfig ethX up 0
 
 A few checks to make sure everything is connected and passing traffic correctly and the setup should be complete.
 
-Lets check to ensure the openvswitch ports and bridges are configured correctly. This can be done by executing
+Check to ensure the openvswitch ports and bridges are configured correctly. This can be done by executing
 ```bash
 sudo ovs-vsctl show
 ```
