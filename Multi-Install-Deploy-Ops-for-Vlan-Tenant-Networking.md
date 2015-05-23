@@ -493,3 +493,48 @@ ceph-radosgw:
   revocation-check-interval: 600
   use-syslog: "false"
 ```
+
+
+
+
+### Config files
+```bash
+# ml2_conf.ini
+###############################################################################
+# [ WARNING ]
+# Configuration file maintained by Juju. Local changes may be overwritten.
+###############################################################################
+[ml2]
+type_drivers = local,gre,vxlan,vlan,flat
+tenant_network_types = gre,vxlan,vlan,flat
+mechanism_drivers = openvswitch,l2population
+
+[ml2_type_gre]
+tunnel_id_ranges = 1:1000
+
+[ml2_type_vxlan]
+vni_ranges = 1001:2000
+
+[ml2_type_vlan]
+network_vlan_ranges = physnet1,vnet1:17:200 
+
+[ml2_type_flat]
+flat_networks = *
+
+[ovs]
+enable_tunneling = False
+local_ip = 10.16.0.109
+bridge_mappings = physnet1:br-ex,vnet1:br-vlan
+integration_bridge=br-int
+
+[agent]
+tunnel_types =
+l2_population = True
+enable_distributed_routing = True
+polling_interval=2
+arp_responder=True
+
+[securitygroup]
+enable_security_group = True
+firewall_driver = neutron.agent.linux.iptables_firewall.OVSHybridIptablesFirewallDriver
+```
