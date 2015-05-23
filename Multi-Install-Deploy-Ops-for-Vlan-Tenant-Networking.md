@@ -508,7 +508,7 @@ neutron/plugins/ml2/ml2_conf.ini
 ###############################################################################
 [ml2]
 type_drivers = local,gre,vxlan,vlan,flat
-tenant_network_types = gre,vxlan,vlan,flat
+tenant_network_types = local,gre,vxlan,vlan,flat
 mechanism_drivers = openvswitch,l2population
 
 [ml2_type_gre]
