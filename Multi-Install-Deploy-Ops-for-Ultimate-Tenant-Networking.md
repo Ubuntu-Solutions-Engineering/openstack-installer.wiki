@@ -134,8 +134,16 @@ After your interfaces (other than eth0, which should already be configured) are 
 ```bash
 sudo ifconfig ethX up 0
 ```
+And only on the network node run: 
+```bash
+sudo ifconfig ethX up 0
+```
 
 A few checks to make sure everything is connected and passing traffic correctly and the setup should be complete.
+
+TODO: Show checks
+
+
 
 Check to ensure the openvswitch ports and bridges are configured correctly. This can be done by executing
 ```bash
