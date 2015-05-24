@@ -136,7 +136,7 @@ sudo ifconfig ethX up 0
 ```
 And only on the network node run: 
 ```bash
-sudo ifconfig ethX up 0
+sudo ifconfig br-ex up 0
 ```
 
 A few checks to make sure everything is connected and passing traffic correctly and the setup should be complete.
