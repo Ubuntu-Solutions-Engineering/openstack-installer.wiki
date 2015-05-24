@@ -95,6 +95,12 @@ iface eth2 inet manual
 up ip l set eth2 up
 down ip l set eth2 down
 post-up  ethtool  -K  eth2  gso off  gro off || true
+
+# br-ex
+auto br-ex
+iface br-ex inet manual
+
+post-up  ethtool  -K  br-ex  gso off  gro off || true
 ```
 
 ### Compute node interfaces
